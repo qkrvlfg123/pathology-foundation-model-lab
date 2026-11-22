@@ -16,6 +16,7 @@
 uv venv --python 3.12 .venv
 uv pip install --python .venv/Scripts/python.exe -r requirements.lock.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
 PYTHONIOENCODING=utf-8 .venv/Scripts/python scripts/run_all.py
+# 데이터·특징을 프로젝트 밖에 둔 경우: PFM_DATA=<data 폴더> PFM_FEAT=<features 폴더> 를 앞에 붙여 실행함
 ```
 
 - 데이터(`data/pathmnist_64.npz`, 1.07 GB)가 없으면 Zenodo에서 받고 md5를 확인함.

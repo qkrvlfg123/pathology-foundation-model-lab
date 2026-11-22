@@ -13,8 +13,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
-FEAT = ROOT / "features"
+# 큰 파일(원본 데이터·추출 특징)은 PFM_DATA·PFM_FEAT 환경변수로 프로젝트 밖에 둘 수 있음(OneDrive 동기화 회피용)
+DATA = Path(os.environ["PFM_DATA"]) if os.environ.get("PFM_DATA") else ROOT / "data"
+FEAT = Path(os.environ["PFM_FEAT"]) if os.environ.get("PFM_FEAT") else ROOT / "features"
 # 재실행 점검(repro_check.py)은 PFM_OUT 환경변수로 결과·그림·부분집합을 다른 폴더에 씀
 _OUT = Path(os.environ["PFM_OUT"]) if os.environ.get("PFM_OUT") else None
 FIG = (_OUT / "figures") if _OUT else ROOT / "figures"
