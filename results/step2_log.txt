@@ -1,0 +1,55 @@
+  resnet50_imagenet: 64/4500  5s
+  resnet50_imagenet: 1344/4500  92s
+  resnet50_imagenet: 2624/4500  188s
+  resnet50_imagenet: 3904/4500  268s
+resnet50_imagenet tr: (4500, 2048)  311s
+  resnet50_imagenet: 64/900  5s
+resnet50_imagenet va: (900, 2048)  67s
+  resnet50_imagenet: 64/7180  4s
+  resnet50_imagenet: 1344/7180  93s
+  resnet50_imagenet: 2624/7180  182s
+  resnet50_imagenet: 3904/7180  270s
+  resnet50_imagenet: 5184/7180  363s
+  resnet50_imagenet: 6464/7180  452s
+resnet50_imagenet te: (7180, 2048)  500s
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:  10%|▉         | 19/198 [00:00<00:01, 162.35it/s]Loading weights:  20%|██        | 40/198 [00:00<00:00, 188.17it/s]Loading weights:  30%|██▉       | 59/198 [00:00<00:01, 128.41it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 399.61it/s]
+[transformers] [1mViTModel LOAD REPORT[0m from: owkin/phikon
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  phikon: 64/4500  12s
+  phikon: 1344/4500  297s
+  phikon: 2624/4500  656s
+  phikon: 3904/4500  926s
+phikon tr: (4500, 768)  1090s
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:  10%|█         | 20/198 [00:00<00:01, 176.85it/s]Loading weights:  23%|██▎       | 46/198 [00:00<00:00, 212.31it/s]Loading weights:  34%|███▍      | 68/198 [00:00<00:00, 205.06it/s]Loading weights:  45%|████▍     | 89/198 [00:00<00:00, 184.56it/s]Loading weights:  55%|█████▍    | 108/198 [00:00<00:00, 169.25it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 314.11it/s]
+[transformers] [1mViTModel LOAD REPORT[0m from: owkin/phikon
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  phikon: 64/900  22s
+phikon va: (900, 768)  235s
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 27/198 [00:00<00:00, 241.18it/s]Loading weights:  26%|██▋       | 52/198 [00:00<00:00, 196.03it/s]Loading weights:  37%|███▋      | 73/198 [00:00<00:00, 174.51it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 457.19it/s]
+[transformers] [1mViTModel LOAD REPORT[0m from: owkin/phikon
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  phikon: 64/7180  14s
+  phikon: 1344/7180  278s
+  phikon: 2624/7180  575s
+  phikon: 3904/7180  814s
+  phikon: 5184/7180  1100s
+  phikon: 6464/7180  1342s
+phikon te: (7180, 768)  1471s

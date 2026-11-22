@@ -1,0 +1,56 @@
+{
+  "resnet50_imagenet": {
+    "knn20_external_balanced_acc": 0.8106,
+    "per_class_domain_gap_cosine": {
+      "ADI": 0.0279,
+      "BACK": 0.0138,
+      "DEB": 0.0418,
+      "LYM": 0.0087,
+      "MUC": 0.0518,
+      "MUS": 0.0304,
+      "NORM": 0.013,
+      "STR": 0.054,
+      "TUM": 0.0335
+    },
+    "mean_between_class_distance": 0.2616,
+    "relative_domain_gap": {
+      "ADI": 0.107,
+      "BACK": 0.053,
+      "DEB": 0.16,
+      "LYM": 0.033,
+      "MUC": 0.198,
+      "MUS": 0.116,
+      "NORM": 0.05,
+      "STR": 0.206,
+      "TUM": 0.128
+    },
+    "relative_domain_gap_mean": 0.117
+  },
+  "phikon": {
+    "knn20_external_balanced_acc": 0.9269,
+    "per_class_domain_gap_cosine": {
+      "ADI": 0.1177,
+      "BACK": 0.0327,
+      "DEB": 0.1606,
+      "LYM": 0.0862,
+      "MUC": 0.1064,
+      "MUS": 0.0936,
+      "NORM": 0.0577,
+      "STR": 0.1398,
+      "TUM": 0.0778
+    },
+    "mean_between_class_distance": 0.4607,
+    "relative_domain_gap": {
+      "ADI": 0.255,
+      "BACK": 0.071,
+      "DEB": 0.349,
+      "LYM": 0.187,
+      "MUC": 0.231,
+      "MUS": 0.203,
+      "NORM": 0.125,
+      "STR": 0.303,
+      "TUM": 0.169
+    },
+    "relative_domain_gap_mean": 0.21
+  }
+}

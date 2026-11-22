@@ -1,0 +1,120 @@
+{
+  "raw_pixels_pca": {
+    "best_C": 0.1,
+    "inner_cv_balanced_acc": 0.3931,
+    "internal_val": {
+      "accuracy": 0.4056,
+      "balanced_accuracy": 0.4056,
+      "macro_f1": 0.3991,
+      "per_class_recall": {
+        "ADI": 0.78,
+        "BACK": 0.57,
+        "DEB": 0.38,
+        "LYM": 0.32,
+        "MUC": 0.31,
+        "MUS": 0.42,
+        "NORM": 0.26,
+        "STR": 0.21,
+        "TUM": 0.4
+      }
+    },
+    "external_test": {
+      "accuracy": 0.5089,
+      "balanced_accuracy": 0.438,
+      "macro_f1": 0.4265,
+      "per_class_recall": {
+        "ADI": 0.802,
+        "BACK": 1.0,
+        "DEB": 0.192,
+        "LYM": 0.314,
+        "MUC": 0.497,
+        "MUS": 0.26,
+        "NORM": 0.24,
+        "STR": 0.2,
+        "TUM": 0.438
+      }
+    }
+  },
+  "resnet50_imagenet": {
+    "best_C": 0.01,
+    "inner_cv_balanced_acc": 0.9211,
+    "internal_val": {
+      "accuracy": 0.9267,
+      "balanced_accuracy": 0.9267,
+      "macro_f1": 0.9264,
+      "per_class_recall": {
+        "ADI": 0.97,
+        "BACK": 0.98,
+        "DEB": 0.93,
+        "LYM": 0.98,
+        "MUC": 0.92,
+        "MUS": 0.81,
+        "NORM": 0.98,
+        "STR": 0.85,
+        "TUM": 0.92
+      }
+    },
+    "external_test": {
+      "accuracy": 0.9043,
+      "balanced_accuracy": 0.8757,
+      "macro_f1": 0.8682,
+      "per_class_recall": {
+        "ADI": 0.995,
+        "BACK": 0.999,
+        "DEB": 0.947,
+        "LYM": 0.973,
+        "MUC": 0.929,
+        "MUS": 0.713,
+        "NORM": 0.939,
+        "STR": 0.506,
+        "TUM": 0.881
+      }
+    }
+  },
+  "phikon": {
+    "best_C": 0.1,
+    "inner_cv_balanced_acc": 0.9902,
+    "internal_val": {
+      "accuracy": 0.99,
+      "balanced_accuracy": 0.99,
+      "macro_f1": 0.99,
+      "per_class_recall": {
+        "ADI": 0.99,
+        "BACK": 1.0,
+        "DEB": 0.98,
+        "LYM": 1.0,
+        "MUC": 0.97,
+        "MUS": 1.0,
+        "NORM": 1.0,
+        "STR": 0.98,
+        "TUM": 0.99
+      }
+    },
+    "external_test": {
+      "accuracy": 0.9528,
+      "balanced_accuracy": 0.933,
+      "macro_f1": 0.9308,
+      "per_class_recall": {
+        "ADI": 0.981,
+        "BACK": 1.0,
+        "DEB": 0.994,
+        "LYM": 0.998,
+        "MUC": 0.994,
+        "MUS": 0.777,
+        "NORM": 0.997,
+        "STR": 0.686,
+        "TUM": 0.969
+      }
+    }
+  },
+  "shuffled_label_control_phikon": {
+    "external_balanced_acc_each": [
+      0.095,
+      0.0986,
+      0.0772,
+      0.0942,
+      0.1082
+    ],
+    "max": 0.1082
+  }
+}

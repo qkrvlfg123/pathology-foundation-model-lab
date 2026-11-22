@@ -1,0 +1,45 @@
+{
+  "subset_sha256_equal": true,
+  "metrics": {
+    "step1_data.json": {
+      "n_values": 120,
+      "missing_keys": 0,
+      "max_abs_diff": 0.0,
+      "worst_key": "/counts/test_full(CRC-VAL-HE-7K)[0]"
+    },
+    "step3_linear_probe.json": {
+      "n_values": 84,
+      "missing_keys": 0,
+      "max_abs_diff": 0.0,
+      "worst_key": "/phikon/best_C"
+    },
+    "step4_label_efficiency.json": {
+      "n_values": 48,
+      "missing_keys": 0,
+      "max_abs_diff": 0.0,
+      "worst_key": "/phikon/1/mean"
+    },
+    "step5_embedding.json": {
+      "n_values": 42,
+      "missing_keys": 0,
+      "max_abs_diff": 0.0,
+      "worst_key": "/phikon/knn20_external_balanced_acc"
+    },
+    "step6_toy_mil.json": {
+      "n_values": 20,
+      "missing_keys": 0,
+      "max_abs_diff": 0.0,
+      "worst_key": "/phikon/bag_auc_external"
+    }
+  },
+  "feature_reextraction_256": {
+    "resnet50_imagenet": {
+      "max_abs_diff": 0.0,
+      "feature_scale(mean_abs)": 0.06154885143041611
+    },
+    "phikon": {
+      "max_abs_diff": 0.0,
+      "feature_scale(mean_abs)": 1.2599055767059326
+    }
+  }
+}

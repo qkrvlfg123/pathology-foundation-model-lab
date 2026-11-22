@@ -1,0 +1,277 @@
+rerun: step1_look_at_data.py
+subset: (4500, 64, 64, 3) (900, 64, 64, 3) (7180, 64, 64, 3)
+{
+ "counts": {
+  "train_full": [
+   9366,
+   9509,
+   10360,
+   10401,
+   8006,
+   12182,
+   7886,
+   9401,
+   12885
+  ],
+  "val_full": [
+   1041,
+   1057,
+   1152,
+   1156,
+   890,
+   1354,
+   877,
+   1045,
+   1432
+  ],
+  "test_full(CRC-VAL-HE-7K)": [
+   1338,
+   847,
+   339,
+   634,
+   1035,
+   592,
+   741,
+   421,
+   1233
+  ]
+ },
+ "subset_sizes": {
+  "train": 4500,
+  "val": 900,
+  "test": 7180
+ },
+ "subset_class_counts": {
+  "train": [
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500,
+   500
+  ],
+  "val": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "test": [
+   1338,
+   847,
+   339,
+   634,
+   1035,
+   592,
+   741,
+   421,
+   1233
+  ]
+ },
+ "subset_sha256": "a682b7ea558d7140e87ea899b583241bdcc6a3a49c148ccfafcb37902233d886",
+ "mean_rgb_train": {
+  "ADI": [
+   214.2,
+   192.5,
+   215.1
+  ],
+  "BACK": [
+   154.0,
+   108.9,
+   154.6
+  ],
+  "DEB": [
+   192.1,
+   123.8,
+   177.2
+  ],
+  "LYM": [
+   176.4,
+   125.9,
+   169.3
+  ],
+  "MUC": [
+   196.1,
+   153.9,
+   191.8
+  ],
+  "MUS": [
+   199.7,
+   133.9,
+   184.9
+  ],
+  "NORM": [
+   187.3,
+   135.5,
+   178.0
+  ],
+  "STR": [
+   196.9,
+   133.4,
+   182.2
+  ],
+  "TUM": [
+   181.2,
+   122.9,
+   169.7
+  ]
+ },
+ "mean_rgb_test": {
+  "ADI": [
+   224.1,
+   203.7,
+   222.3
+  ],
+  "BACK": [
+   123.2,
+   79.1,
+   134.2
+  ],
+  "DEB": [
+   186.6,
+   98.4,
+   210.0
+  ],
+  "LYM": [
+   181.8,
+   132.3,
+   174.0
+  ],
+  "MUC": [
+   190.1,
+   151.0,
+   191.0
+  ],
+  "MUS": [
+   192.9,
+   119.2,
+   168.6
+  ],
+  "NORM": [
+   189.5,
+   135.7,
+   177.8
+  ],
+  "STR": [
+   189.5,
+   124.8,
+   177.9
+  ],
+  "TUM": [
+   175.9,
+   116.3,
+   163.6
+  ]
+ },
+ "mean_abs_rgb_diff_per_class": {
+  "ADI": 9.4,
+  "BACK": 27.0,
+  "DEB": 21.2,
+  "LYM": 5.5,
+  "MUC": 3.3,
+  "MUS": 12.6,
+  "NORM": 0.9,
+  "STR": 6.7,
+  "TUM": 6.0
+ }
+}
+rerun: step3_linear_probe.py
+raw_pixels_pca 0.1 internal 0.4056 external 0.438
+resnet50_imagenet 0.01 internal 0.9267 external 0.8757
+phikon 0.1 internal 0.99 external 0.933
+shuffled-label control {'external_balanced_acc_each': [0.095, 0.0986, 0.0772, 0.0942, 0.1082], 'max': 0.1082}
+rerun: step4_label_efficiency.py
+resnet50_imagenet 1 {'mean': 0.3253, 'std': 0.0555, 'reps': 20}
+resnet50_imagenet 2 {'mean': 0.4592, 'std': 0.0756, 'reps': 20}
+resnet50_imagenet 5 {'mean': 0.6609, 'std': 0.0399, 'reps': 20}
+resnet50_imagenet 10 {'mean': 0.7468, 'std': 0.0199, 'reps': 20}
+resnet50_imagenet 25 {'mean': 0.8146, 'std': 0.011, 'reps': 10}
+resnet50_imagenet 50 {'mean': 0.8393, 'std': 0.0055, 'reps': 10}
+resnet50_imagenet 100 {'mean': 0.8514, 'std': 0.0112, 'reps': 10}
+resnet50_imagenet 500 {'mean': 0.8673, 'std': 0.0, 'reps': 1}
+phikon 1 {'mean': 0.7535, 'std': 0.047, 'reps': 20}
+phikon 2 {'mean': 0.834, 'std': 0.035, 'reps': 20}
+phikon 5 {'mean': 0.8963, 'std': 0.0244, 'reps': 20}
+phikon 10 {'mean': 0.9097, 'std': 0.0154, 'reps': 20}
+phikon 25 {'mean': 0.9203, 'std': 0.0064, 'reps': 10}
+phikon 50 {'mean': 0.9234, 'std': 0.0053, 'reps': 10}
+phikon 100 {'mean': 0.9245, 'std': 0.0065, 'reps': 10}
+phikon 500 {'mean': 0.933, 'std': 0.0, 'reps': 1}
+rerun: step5_embedding_map.py
+.venv\Lib\site-packages\umap\umap_.py:4160: FutureWarning: compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.
+  self.fit(X, y, ensure_all_finite, **kwargs)
+.venv\Lib\site-packages\umap\umap_.py:3099: UserWarning: n_jobs value -1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+resnet50_imagenet {'knn20_external_balanced_acc': 0.8106, 'per_class_domain_gap_cosine': {'ADI': 0.0279, 'BACK': 0.0138, 'DEB': 0.0418, 'LYM': 0.0087, 'MUC': 0.0518, 'MUS': 0.0304, 'NORM': 0.013, 'STR': 0.054, 'TUM': 0.0335}, 'mean_between_class_distance': 0.2616, 'relative_domain_gap': {'ADI': 0.107, 'BACK': 0.053, 'DEB': 0.16, 'LYM': 0.033, 'MUC': 0.198, 'MUS': 0.116, 'NORM': 0.05, 'STR': 0.206, 'TUM': 0.128}, 'relative_domain_gap_mean': 0.117}
+.venv\Lib\site-packages\umap\umap_.py:4160: FutureWarning: compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.
+  self.fit(X, y, ensure_all_finite, **kwargs)
+.venv\Lib\site-packages\umap\umap_.py:3099: UserWarning: n_jobs value -1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+phikon {'knn20_external_balanced_acc': 0.9269, 'per_class_domain_gap_cosine': {'ADI': 0.1177, 'BACK': 0.0327, 'DEB': 0.1606, 'LYM': 0.0862, 'MUC': 0.1064, 'MUS': 0.0936, 'NORM': 0.0577, 'STR': 0.1398, 'TUM': 0.0778}, 'mean_between_class_distance': 0.4607, 'relative_domain_gap': {'ADI': 0.255, 'BACK': 0.071, 'DEB': 0.349, 'LYM': 0.187, 'MUC': 0.231, 'MUS': 0.203, 'NORM': 0.125, 'STR': 0.303, 'TUM': 0.169}, 'relative_domain_gap_mean': 0.21}
+rerun: step6_toy_mil.py
+resnet50_imagenet {'bag_auc_external': 0.929, 'positive_bags_top1_attention_is_tumor': 0.855, 'median_attention_ratio_tumor_vs_other': 26.05, 'negative_bags_top_attention_tissue_counts': {'ADI': 90, 'BACK': 1, 'DEB': 15, 'LYM': 8, 'MUC': 6, 'MUS': 20, 'NORM': 56, 'STR': 4}}
+phikon {'bag_auc_external': 0.992, 'positive_bags_top1_attention_is_tumor': 0.985, 'median_attention_ratio_tumor_vs_other': 3660.92, 'negative_bags_top_attention_tissue_counts': {'ADI': 7, 'BACK': 9, 'DEB': 90, 'MUC': 11, 'MUS': 61, 'STR': 22}}
+  resnet50_imagenet: 64/256  4s
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   7%|▋         | 14/198 [00:00<00:01, 136.10it/s]Loading weights:  46%|████▋     | 92/198 [00:00<00:00, 497.00it/s]Loading weights:  72%|███████▏  | 142/198 [00:00<00:00, 417.43it/s]Loading weights:  93%|█████████▎| 185/198 [00:00<00:00, 375.23it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 406.39it/s]
+[transformers] [1mViTModel LOAD REPORT[0m from: owkin/phikon
+Key                 | Status     |  | 
+--------------------+------------+--+-
+pooler.dense.weight | UNEXPECTED |  | 
+pooler.dense.bias   | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+  phikon: 64/256  11s
+{
+ "subset_sha256_equal": true,
+ "metrics": {
+  "step1_data.json": {
+   "n_values": 120,
+   "missing_keys": 0,
+   "max_abs_diff": 0.0,
+   "worst_key": "/counts/test_full(CRC-VAL-HE-7K)[0]"
+  },
+  "step3_linear_probe.json": {
+   "n_values": 84,
+   "missing_keys": 0,
+   "max_abs_diff": 0.0,
+   "worst_key": "/phikon/best_C"
+  },
+  "step4_label_efficiency.json": {
+   "n_values": 48,
+   "missing_keys": 0,
+   "max_abs_diff": 0.0,
+   "worst_key": "/phikon/1/mean"
+  },
+  "step5_embedding.json": {
+   "n_values": 42,
+   "missing_keys": 0,
+   "max_abs_diff": 0.0,
+   "worst_key": "/phikon/knn20_external_balanced_acc"
+  },
+  "step6_toy_mil.json": {
+   "n_values": 20,
+   "missing_keys": 0,
+   "max_abs_diff": 0.0,
+   "worst_key": "/phikon/bag_auc_external"
+  }
+ },
+ "feature_reextraction_256": {
+  "resnet50_imagenet": {
+   "max_abs_diff": 0.0,
+   "feature_scale(mean_abs)": 0.06154885143041611
+  },
+  "phikon": {
+   "max_abs_diff": 0.0,
+   "feature_scale(mean_abs)": 1.2599055767059326
+  }
+ }
+}

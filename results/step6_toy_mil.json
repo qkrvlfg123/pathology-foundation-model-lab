@@ -1,0 +1,30 @@
+{
+  "resnet50_imagenet": {
+    "bag_auc_external": 0.929,
+    "positive_bags_top1_attention_is_tumor": 0.855,
+    "median_attention_ratio_tumor_vs_other": 26.05,
+    "negative_bags_top_attention_tissue_counts": {
+      "ADI": 90,
+      "BACK": 1,
+      "DEB": 15,
+      "LYM": 8,
+      "MUC": 6,
+      "MUS": 20,
+      "NORM": 56,
+      "STR": 4
+    }
+  },
+  "phikon": {
+    "bag_auc_external": 0.992,
+    "positive_bags_top1_attention_is_tumor": 0.985,
+    "median_attention_ratio_tumor_vs_other": 3660.92,
+    "negative_bags_top_attention_tissue_counts": {
+      "ADI": 7,
+      "BACK": 9,
+      "DEB": 90,
+      "MUC": 11,
+      "MUS": 61,
+      "STR": 22
+    }
+  }
+}
