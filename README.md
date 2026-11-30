@@ -1,6 +1,6 @@
 # pathology-foundation-model-lab
 
-대장암 H&E 조직 패치(NCT-CRC-HE-100K → CRC-VAL-HE-7K 외부 검증)로 자연 사진 모델(ResNet50)과 병리 파운데이션 모델(Phikon)의 특징을 비교하는 학습용 실습임. CPU만으로 돌아감.
+대장암 H&E 조직 패치(NCT-CRC-HE-100K → CRC-VAL-HE-7K 외부 검증)로 자연 사진 모델(ResNet50)과 병리 파운데이션 모델(Phikon)의 특징을 비교하는 학습용 실습. CPU만으로 돌아간다.
 
 ## 읽는 순서
 
@@ -19,9 +19,9 @@ PYTHONIOENCODING=utf-8 .venv/Scripts/python scripts/run_all.py
 # 데이터·특징을 프로젝트 밖에 둔 경우: PFM_DATA=<data 폴더> PFM_FEAT=<features 폴더> 를 앞에 붙여 실행함
 ```
 
-- 데이터(`data/pathmnist_64.npz`, 1.07 GB)가 없으면 Zenodo에서 받고 md5를 확인함.
-- 전체 실행 시간은 이 노트북(CPU 18스레드) 기준 약 1시간 30분이며 대부분 2단계 특징 추출임.
-- `--skip-repro`를 붙이면 재실행 점검을 건너뜀.
+- 데이터(`data/pathmnist_64.npz`, 1.07 GB)가 없으면 Zenodo에서 받고 md5를 확인한다.
+- 전체 실행 시간은 이 노트북(CPU 18스레드) 기준 약 1시간 30분이며 대부분 2단계 특징 추출.
+- `--skip-repro`를 붙이면 재실행 점검을 건너뛴다.
 
 ## 구성
 
