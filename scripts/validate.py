@@ -1,6 +1,8 @@
 """SPEC.md 5절 검증 기준(V1~V11)을 확인하고 results/validation_report.md에 PASS/FAIL을 기록함.
 
 각 기준은 assert 형태로 확인하되, 하나가 실패해도 나머지를 계속 확인한 뒤 마지막에 실패가 있으면 종료 코드 1로 끝남.
+
+`--only V8,V9` 를 붙이면 그 기준만 판정하고 리포트 파일은 쓰지 않음(scripts/validate_selftest.py 가 씀).
 """
 import json
 import sys
@@ -9,6 +11,8 @@ from datetime import datetime
 from common import ROOT
 
 R = ROOT / "results"
+# --only 로 일부만 판정할 때는 기존 리포트를 덮지 않음. 'all' 은 전체 판정에 리포트를 쓰지 않는 용도
+ONLY = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
 
 
 def load(name):
@@ -23,6 +27,8 @@ def main():
     rows = []
 
     def check(vid, desc, fn, kind="판정"):
+        if ONLY and "all" not in ONLY and vid not in ONLY:
+            return
         try:
             ok, detail = fn()
             assert ok, detail
@@ -99,7 +105,7 @@ def main():
     check("V10", "MIL sanity AUC ≥ 0.70", v10)
     if rep:
         check("V11", "재실행 일치", v11)
-    else:
+    elif not (ONLY and "all" not in ONLY and "V11" not in ONLY):
         rows.append(("V11", "재실행 일치", "FAIL", "repro_check.json 없음(repro_check.py 미실행)"))
 
     lines = [f"# 검증 리포트\n\n실행 시각: {datetime.now():%Y-%m-%d %H:%M}  ·  기준: `SPEC.md` 5절\n",
@@ -110,7 +116,8 @@ def main():
         lines += [f"| {f} | {v['n_values']} | {v['max_abs_diff']} | {('`' + v['worst_key'] + '`') if v['max_abs_diff'] > 0 else '— (모두 동일)'} |" for f, v in rep["metrics"].items()]
         lines += ["", "| 모델 | 특징 재추출 최대 절대 오차 | 특징 평균 크기 |", "|---|---|---|"]
         lines += [f"| {k} | {v['max_abs_diff']:.2e} | {v['feature_scale(mean_abs)']:.3f} |" for k, v in rep["feature_reextraction_256"].items()]
-    (R / "validation_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if ONLY is None:
+        (R / "validation_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     if any(r[2] == "FAIL" for r in rows):
         sys.exit(1)
