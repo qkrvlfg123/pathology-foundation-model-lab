@@ -10,6 +10,12 @@ from datetime import datetime
 
 from common import ROOT
 
+# Windows 기본 코드페이지(cp949)에서 ― 같은 문자가 깨지지 않게 한다.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except AttributeError:
+    pass
+
 R = ROOT / "results"
 # --only 로 일부만 판정할 때는 기존 리포트를 덮지 않음. 'all' 은 전체 판정에 리포트를 쓰지 않는 용도
 ONLY = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None

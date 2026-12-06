@@ -12,6 +12,12 @@ import urllib.request
 
 from common import RAW_NPZ, ROOT, ZENODO_MD5
 
+# Windows 기본 코드페이지(cp949)에서 ― 같은 문자가 깨지지 않게 한다.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except AttributeError:
+    pass
+
 URL = "https://zenodo.org/records/10519652/files/pathmnist_64.npz?download=1"
 STEPS = [
     "step0_data_audit.py",

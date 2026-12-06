@@ -15,6 +15,12 @@ import numpy as np
 
 from common import FEAT, ROOT, SUBSET_NPZ
 
+# Windows 기본 코드페이지(cp949)에서 ― 같은 문자가 깨지지 않게 한다.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except AttributeError:
+    pass
+
 RERUN = ROOT / "results" / "rerun"
 FILES = ["step1_data.json", "step3_linear_probe.json", "step4_label_efficiency.json", "step5_embedding.json", "step6_toy_mil.json"]
 

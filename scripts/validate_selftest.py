@@ -13,10 +13,17 @@
 import json
 import re
 import shutil
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+# Windows 기본 코드페이지(cp949)에서 ― 같은 문자가 깨지지 않게 한다.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except AttributeError:
+    pass
 
 ROOT = Path(__file__).resolve().parents[1]
 NEEDED_JSON = ["data_audit.json", "step1_data.json", "step3_linear_probe.json",
@@ -59,8 +66,10 @@ CASES = [
 
 def run_validate(tmp, vid):
     """임시 폴더에서 해당 기준만 판정하고, 보고된 결과 문자열을 돌려줌."""
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
     r = subprocess.run([sys.executable, str(tmp / "scripts" / "validate.py"), "--only", vid],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+                       capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       env=env)
     m = re.search(r"\|\s*" + vid + r"\s*\|[^|]*\|\s*\*\*(\S+?)\*\*\s*\|", r.stdout)
     return (m.group(1) if m else "결과 없음"), r.stdout + r.stderr
 
