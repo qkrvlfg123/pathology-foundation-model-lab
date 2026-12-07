@@ -25,3 +25,9 @@ jobs:
         run: python scripts/validate_selftest.py
       - name: 재실행 점검 판정의 역방향 시험
         run: python scripts/repro_check.py --selftest
+
+      - name: 문서 수치 대조 (README·SUMMARY 를 결과 파일과 맞춰 봄)
+        run: python scripts/check_doc_numbers.py
+
+      - name: 문서 수치 대조의 역방향 시험
+        run: python scripts/check_doc_numbers.py --selftest
