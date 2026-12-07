@@ -1,4 +1,5 @@
 {
+  "condition_changed": "PFM_OUT(출력 폴더) 와 PYTHONHASHSEED=12345",
   "subset_sha256_equal": true,
   "metrics": {
     "step1_data.json": {

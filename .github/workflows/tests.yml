@@ -23,3 +23,5 @@ jobs:
         run: pip install numpy==2.5.4 matplotlib==3.11.2
       - name: 검증 도구 역방향 시험
         run: python scripts/validate_selftest.py
+      - name: 재실행 점검 판정의 역방향 시험
+        run: python scripts/repro_check.py --selftest
