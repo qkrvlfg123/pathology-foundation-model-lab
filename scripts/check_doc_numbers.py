@@ -1,12 +1,12 @@
-"""문서 수치 대조: README.md와 SUMMARY.md에 적은 숫자를 results/의 결과 파일과 맞춰 본다.
+"""문서 수치 대조: README.md와 SUMMARY.md에 적은 숫자를 results/의 결과 파일과 맞춰 봅니다.
 
-하는 일: 항목별로 문서에서 **같은 자리를 뽑아** 실제 값과 비교한다. 한 수치가 두 문서에
-        적혀 있으면 둘 다 뽑아 서로 같은지도 본다.
-필요한 이유: 두 문서의 수치는 results/*.json 의 값을 글로 옮겨 적은 것이다. 다시 돌리거나
-        단계를 고치고 문서를 그대로 두면 두 곳이 어긋난 채 남고, 사람이 다시 읽어야 발견된다.
-규칙: 어긋난 자리가 하나라도 있으면 종료 코드 1로 끝난다. 결과 파일에 출처가 없어 대조할 수 없는
-      자리는 UNCHECKABLE 에 **근거를 적어 선언**하고 통과로 세지 않는다. 근거 없이 건너뛴 자리가
-      있으면 종료 코드 2로 끝낸다.
+하는 일: 항목별로 문서에서 **같은 자리를 뽑아** 실제 값과 비교합니다. 한 수치가 두 문서에
+        적혀 있으면 둘 다 뽑아 서로 같은지도 봅니다.
+필요한 이유: 두 문서의 수치는 results/*.json 의 값을 글로 옮겨 적은 것입니다. 다시 돌리거나
+        단계를 고치고 문서를 그대로 두면 두 곳이 어긋난 채 남고, 사람이 다시 읽어야 발견됩니다.
+규칙: 어긋난 자리가 하나라도 있으면 종료 코드 1로 끝납니다. 결과 파일에 출처가 없어 대조할 수 없는
+      자리는 UNCHECKABLE 에 **근거를 적어 선언**하고 통과로 세지 않습니다. 근거 없이 건너뛴 자리가
+      있으면 종료 코드 2로 끝냅니다.
 
     python scripts/check_doc_numbers.py
     python scripts/check_doc_numbers.py --selftest   # 일부러 틀리게 바꾸고 이 대조가 실패하는지
@@ -43,7 +43,7 @@ PIX, RN, FM = "raw_pixels_pca", "resnet50_imagenet", "phikon"
 
 
 def both(pattern, summary_pattern=None):
-    """같은 수치가 두 문서에 적혀 있을 때. 문장이 다르면 정규식을 따로 준다."""
+    """같은 수치가 두 문서에 적혀 있을 때. 문장이 다르면 정규식을 따로 줍니다."""
     return [(RD, pattern), (SM, summary_pattern or pattern)]
 
 
@@ -52,31 +52,31 @@ def only(doc, pattern):
 
 
 def extract(places):
-    """문서에서 같은 자리를 뽑는다. 여러 문서·여러 군데에 적혀 있으면 모두 같아야 한다."""
+    """문서에서 같은 자리를 뽑습니다. 여러 문서·여러 군데에 적혀 있으면 모두 같아야 합니다."""
     found = []
     for doc, pattern in places:
         hits = re.findall(pattern, read_text(doc))
         if not hits:
-            raise LookupError(f"{doc} 에서 이 자리를 찾지 못했다: {pattern}")
+            raise LookupError(f"{doc} 에서 이 자리를 찾지 못했습니다: {pattern}")
         for h in hits:
             found.append("|".join(h) if isinstance(h, tuple) else h)
     uniq = sorted(set(found))
     if len(uniq) > 1:
-        raise LookupError(f"같은 자리의 값이 문서 안에서 서로 다르다: {' / '.join(uniq)}")
+        raise LookupError(f"같은 자리의 값이 문서 안에서 서로 다릅니다: {' / '.join(uniq)}")
     return uniq[0]
 
 
 def fmt(x, places):
-    """사람이 문서에 적는 방식(사사오입)으로 소수 자리를 맞춘다.
+    """사람이 문서에 적는 방식(사사오입)으로 소수 자리를 맞춥니다.
 
-    파이썬 기본 서식은 0.7535 를 0.753 으로 적지만 문서에는 0.754 로 적혀 있다.
-    자리 올림 규칙이 달라서 생기는 차이를 값이 틀린 것으로 보고하지 않으려고 쓴다.
+    파이썬 기본 서식은 0.7535 를 0.753 으로 적지만 문서에는 0.754 로 적혀 있습니다.
+    자리 올림 규칙이 달라서 생기는 차이를 값이 틀린 것으로 보고하지 않으려고 씁니다.
     """
     return str(Decimal(str(x)).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP))
 
 
 def fs(places, *xs):
-    """값 여러 개를 사사오입해 `|` 로 이어 붙인다. 표의 한 행을 한 자리로 견줄 때 쓴다."""
+    """값 여러 개를 사사오입해 `|` 로 이어 붙입니다. 표의 한 행을 한 자리로 견줄 때 씁니다."""
     return "|".join(fmt(x, places) for x in xs)
 
 
@@ -85,49 +85,49 @@ def probe(model, split="external_test", key="balanced_accuracy"):
 
 
 SELFTEST_CLAIMS = ("검증 기준 수", "뒤집힌 기준 수", "덮이지 않은 기준 수")
-# 이 세 자리는 validate_selftest.py 를 실제로 돌려 읽어 한 번에 20초쯤 걸린다. 역방향 시험은
-# 사례마다 이 대조를 다시 돌리므로, 그 세 자리를 겨누는 사례(C27)만 빼고 빠른 모드로 건너뛴다.
-# 건너뛴 자리는 통과로 세지 않고 "건너뜀" 으로 적는다.
+# 이 세 자리는 validate_selftest.py 를 실제로 돌려 읽어 한 번에 20초쯤 걸립니다. 역방향 시험은
+# 사례마다 이 대조를 다시 돌리므로, 그 세 자리를 겨누는 사례(C27)만 빼고 빠른 모드로 건너뜁니다.
+# 건너뛴 자리는 통과로 세지 않고 "건너뜀" 으로 적습니다.
 FAST = bool(os.environ.get("PFM_DOC_FAST"))
 
 
 @lru_cache(maxsize=1)
 def selftest_result():
-    """검증 자기시험을 실제로 돌려 몇 개 기준이 뒤집혔는지 읽는다. 데이터를 읽지 않아 수 초다.
+    """검증 자기시험을 실제로 돌려 몇 개 기준이 뒤집혔는지 읽습니다. 데이터를 읽지 않아 수 초입니다.
 
-    한 번만 돌린다. 이 값을 보는 자리가 세 개라 캐시하지 않으면 한 번의 대조에서 세 번 돌아간다.
+    한 번만 돌립니다. 이 값을 보는 자리가 세 개라 캐시하지 않으면 한 번의 대조에서 세 번 돌아갑니다.
     """
     r = subprocess.run([sys.executable, str(ROOT / "scripts/validate_selftest.py")],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     out = (r.stdout or "") + (r.stderr or "")
     m = re.search(r"(\d+)개 중 (\d+)개가 기대대로 바뀜\. 덮이지 않은 기준 (\d+)개", out)
     if not m:
-        raise LookupError("validate_selftest.py 출력에서 기준 수를 읽지 못했다")
+        raise LookupError("validate_selftest.py 출력에서 기준 수를 읽지 못했습니다")
     return tuple(int(g) for g in m.groups())
 
 
 def report_kinds():
-    """검증 보고서에서 기준 수와 '경고' 로 남은 기준 번호를 읽는다."""
+    """검증 보고서에서 기준 수와 '경고' 로 남은 기준 번호를 읽습니다."""
     rows = re.findall(r"\| V(\d+) \| [^|]+ \| \*\*([^*]+)\*\* \|", read_text("results/validation_report.md"))
     if not rows:
-        raise LookupError("검증 보고서에서 기준 줄을 찾지 못했다")
+        raise LookupError("검증 보고서에서 기준 줄을 찾지 못했습니다")
     warned = [n for n, kind in rows if kind.strip() == "경고"]
     if len(warned) != 1:
-        raise LookupError(f"경고로 남은 기준이 {len(warned)}개다(문서는 하나로 적고 있다)")
+        raise LookupError(f"경고로 남은 기준이 {len(warned)}개입니다(문서는 하나로 적고 있습니다)")
     return f"{max(int(n) for n, _ in rows)}|{warned[0]}"
 
 
 def selftest_counts():
-    """이 대조의 역방향 시험 사례 수를 소스에서 센다(서로를 부르지 않도록 실행하지 않는다)."""
+    """이 대조의 역방향 시험 사례 수를 소스에서 셉니다(서로를 부르지 않도록 실행하지 않습니다)."""
     text = read_text("scripts/check_doc_numbers_selftest.py")
     ids = re.findall(r'\("C\d\d"', text)
     if not ids:
-        raise LookupError("역방향 시험에서 사례를 세지 못했다")
+        raise LookupError("역방향 시험에서 사례를 세지 못했습니다")
     return len(ids), len(ids) - len(re.findall(r"\), False\),", text))
 
 
 # (항목, [(문서, 정규식)], 실제 값) — 실제 값은 문서에 적힌 표기까지 맞춘 문자열.
-# 표의 한 행에서 세 모델 값을 함께 뽑는다. 그러면 README 와 SUMMARY 가 서로 어긋난 것도 걸린다.
+# 표의 한 행에서 세 모델 값을 함께 뽑습니다. 그러면 README 와 SUMMARY 가 서로 어긋난 것도 걸립니다.
 CLAIMS = [
     ("내부 검증 행(픽셀·ResNet·FM)",
      both(r"선형 탐침 내부 검증[^|]*\| (\d+\.\d+) \| (\d+\.\d+) \| (\d+\.\d+) \|"),
@@ -179,7 +179,7 @@ CLAIMS = [
     ("뒤집힌 기준 수", only(RD, r"(\d+)개 기준 전부 OK"), lambda: str(selftest_result()[1])),
     ("덮이지 않은 기준 수", only(RD, r"덮이지 않은 기준은 (\d+)개"), lambda: str(selftest_result()[2])),
     ("검증 보고서의 경고 기준", only(SM, r"V1~V(\d+): V(\d+) 경고"), lambda: report_kinds()),
-    # 이 대조 자체를 설명하는 수치도 자리로 둔다. 항목을 늘리고 문서를 안 고치면 어긋나므로.
+    # 이 대조 자체를 설명하는 수치도 자리로 둡니다. 항목을 늘리고 문서를 안 고치면 어긋나므로.
     ("대조 자리 수", only(RD, r"대조 (\d+)자리"),
      lambda: str(len(CLAIMS) + len(UNCHECKABLE) + len(derived_checks()))),
     ("역방향 사례 수", only(RD, r"역방향 (\d+)가지"), lambda: str(selftest_counts()[0])),
@@ -187,24 +187,24 @@ CLAIMS = [
      lambda: "{}|{}".format(*selftest_counts())),
 ]
 
-# 결과 파일에 출처가 없어 대조할 수 없는 자리. 통과로 세지 않는다.
+# 결과 파일에 출처가 없어 대조할 수 없는 자리. 통과로 세지 않습니다.
 UNCHECKABLE = [
     ("다른 해상도의 용량", only(RD, r"224px\((\d+\.\d+) GB\)"),
-     "검토만 하고 내려받지 않은 다른 해상도의 용량이다. MedMNIST 배포 페이지에 적힌 값이고 "
-     "이 저장소의 결과 파일에는 없다."),
+     "검토만 하고 내려받지 않은 다른 해상도의 용량입니다. MedMNIST 배포 페이지에 적힌 값이고 "
+     "이 저장소의 결과 파일에는 없습니다."),
     ("다운로드 속도", only(RD, r"약 (\d+\.\d+) MB/s"),
-     "내려받을 때 한 번 재 본 값이고 망 상태에 따라 달라 결과 파일에 적히지 않는다."),
+     "내려받을 때 한 번 재 본 값이고 망 상태에 따라 달라 결과 파일에 적히지 않습니다."),
     ("FM 의 DEB 유지 범위 상한", only(RD, r"FM 은 \d+\.\d+\\~(\d+\.\d+) 를 유지했고"),
-     "범위의 두 끝이 어느 측정값인지 문서에 적혀 있지 않아 자리를 특정할 수 없다. "
-     "선형 탐침 기준으로는 내부 0.98·외부 0.994 이고, 아래 파생 확인에서 하한만 견준다."),
+     "범위의 두 끝이 어느 측정값인지 문서에 적혀 있지 않아 자리를 특정할 수 없습니다. "
+     "선형 탐침 기준으로는 내부 0.98·외부 0.994 이고, 아래 파생 확인에서 하한만 견줍니다."),
 ]
 
 
 def derived_checks():
-    """문서가 적은 '얼마나 차이 난다' 식의 주장을 산출물로 다시 계산해 본다."""
+    """문서가 적은 '얼마나 차이 난다' 식의 주장을 산출물로 다시 계산해 봅니다."""
     out = []
 
-    # "같은 출처로 평가하면 5~6%p 부풀려진다" — 내부와 외부의 차이를 실제로 센다
+    # "같은 출처로 평가하면 5~6%p 부풀려진다" — 내부와 외부의 차이를 실제로 셉니다
     try:
         lo, hi = extract(only(RD, r"(\d+)\\~(\d+)%p 부풀려진다")).split("|")
         gap = (probe(FM, "internal_val") - probe(FM)) * 100
@@ -213,7 +213,7 @@ def derived_checks():
     except LookupError as e:
         out.append(("내부·외부 간격", str(e), False))
 
-    # "원 해상도보다 약 3.5배 흐리다" — 224/64 로 나오는 값인지 센다
+    # "원 해상도보다 약 3.5배 흐리다" — 224/64 로 나오는 값인지 셉니다
     try:
         written = float(extract(only(RD, r"약 (\d+\.\d+)배 흐린")))
         native = float(extract(only(RD, r"(\d+)×\d+ 다")))
@@ -224,7 +224,7 @@ def derived_checks():
     except LookupError as e:
         out.append(("흐려진 배수", str(e), False))
 
-    # "FM 은 DEB 에서 0.95~0.99 를 유지했다" — 하한만 견준다(상한은 어느 값인지 불명)
+    # "FM 은 DEB 에서 0.95~0.99 를 유지했다" — 하한만 견줍니다(상한은 어느 값인지 불명)
     try:
         lo = float(extract(only(RD, r"FM 은 (\d+\.\d+)\\~\d+\.\d+ 를 유지했고")))
         deb = [S3[FM][s]["per_class_recall"]["DEB"] for s in ("internal_val", "external_test")]
@@ -246,18 +246,18 @@ def run():
     rows = []
     for name, places, actual in CLAIMS:
         if FAST and name in SELFTEST_CLAIMS:
-            rows.append((name, "건너뜀", "빠른 모드 (PFM_DOC_FAST) — validate_selftest.py 를 돌리지 않았다"))
+            rows.append((name, "건너뜀", "빠른 모드 (PFM_DOC_FAST) — validate_selftest.py 를 돌리지 않았습니다"))
             continue
         try:
             written, real = extract(places), actual()
             rows.append((name, "통과" if written == real else "어긋남", f"문서 {written} / 실제 {real}"))
-        except Exception as e:  # 자리를 못 찾은 것도 어긋남으로 센다(문장이 바뀐 것이므로)
+        except Exception as e:  # 자리를 못 찾은 것도 어긋남으로 셉니다(문장이 바뀐 것이므로)
             rows.append((name, "어긋남", str(e)))
     for name, places, reason in UNCHECKABLE:
         try:
             written = extract(places)
             if not (reason or "").strip():
-                rows.append((name, "미선언", f"문서 {written} — 대조할 수 없는 근거가 적혀 있지 않다"))
+                rows.append((name, "미선언", f"문서 {written} — 대조할 수 없는 근거가 적혀 있지 않습니다"))
             else:
                 rows.append((name, "대조 불가", f"문서 {written} — {reason}"))
         except Exception as e:
@@ -277,10 +277,10 @@ def run():
           f"어긋남 {len(bad)}개, 대조 불가 {len(pend)}개(근거를 적어 선언한 자리)"
           + (f", 건너뜀 {len(skipped)}개(빠른 모드)" if skipped else ""))
     if bad:
-        print("문서와 실제가 어긋났다. 실제 값이 맞으면 문서를 고치고, 문서가 맞으면 결과 파일을 확인한다. (종료 코드 1)")
+        print("문서와 실제가 어긋났습니다. 실제 값이 맞으면 문서를 고치고, 문서가 맞으면 결과 파일을 확인합니다. (종료 코드 1)")
         return 1
     if undecl:
-        print("근거 없이 대조를 건너뛴 자리가 있다. 검사를 끝낸 것이 아니다. (종료 코드 2)")
+        print("근거 없이 대조를 건너뛴 자리가 있습니다. 검사를 끝낸 것이 아닙니다. (종료 코드 2)")
         return 2
     return 0
 

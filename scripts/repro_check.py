@@ -25,7 +25,7 @@ import os
 import subprocess
 import sys
 
-# Windows 기본 코드페이지(cp949)에서 ― 같은 문자가 깨지지 않게 한다.
+# Windows 기본 코드페이지(cp949)에서 ― 같은 문자가 깨지지 않게 합니다.
 try:
     sys.stdout.reconfigure(encoding="utf-8")
 except AttributeError:
@@ -33,7 +33,7 @@ except AttributeError:
 
 FILES = ["step1_data.json", "step3_linear_probe.json", "step4_label_efficiency.json", "step5_embedding.json", "step6_toy_mil.json"]
 
-# 허용 오차. 위 docstring 에 근거를 적어 두었다.
+# 허용 오차. 위 docstring 에 근거를 적어 두었습니다.
 TOL_METRIC = 0.0
 TOL_FEATURE = 0.0
 
@@ -50,25 +50,25 @@ def numeric_leaves(obj, prefix=""):
 
 
 def judge(report):
-    """보고서를 보고 어긋난 항목을 돌려준다. 빈 목록이면 통과다.
+    """보고서를 보고 어긋난 항목을 돌려줍니다. 빈 목록이면 통과입니다.
 
-    데이터를 읽지 않는 순수 함수로 떼어 두었다. 그래야 --selftest 가 데이터 없이
-    이 판정을 시험할 수 있다.
+    데이터를 읽지 않는 순수 함수로 떼어 두었습니다. 그래야 --selftest 가 데이터 없이
+    이 판정을 시험할 수 있습니다.
     """
     bad = []
 
     if not report.get("subset_sha256_equal"):
-        bad.append("두 실행의 부분집합 sha256 이 다름 - 같은 입력으로 돌지 않았다")
+        bad.append("두 실행의 부분집합 sha256 이 다름 - 같은 입력으로 돌지 않았습니다")
 
     metrics = report.get("metrics") or {}
     if not metrics:
-        bad.append("비교한 결과 파일이 없음 - 비교가 비어 있는데 통과로 적으면 안 된다")
+        bad.append("비교한 결과 파일이 없음 - 비교가 비어 있는데 통과로 적으면 안 됩니다")
     for f, v in sorted(metrics.items()):
         n = v.get("n_values", 0)
         if n == 0:
-            bad.append(f"{f}: 비교한 숫자가 0개 - 파일이 비었거나 키가 전부 어긋났다")
+            bad.append(f"{f}: 비교한 숫자가 0개 - 파일이 비었거나 키가 전부 어긋났습니다")
         if v.get("missing_keys"):
-            bad.append(f"{f}: 한쪽에만 있는 키 {v['missing_keys']}개 - 두 실행의 결과 구조가 다르다")
+            bad.append(f"{f}: 한쪽에만 있는 키 {v['missing_keys']}개 - 두 실행의 결과 구조가 다릅니다")
         d = v.get("max_abs_diff", 0.0)
         if d > TOL_METRIC:
             bad.append(f"{f}: 두 실행의 값이 다름 - 최대 차이 {d} ({v.get('worst_key')}), "
@@ -76,7 +76,7 @@ def judge(report):
 
     feat = report.get("feature_reextraction_256") or {}
     if not feat:
-        bad.append("특징 재추출 비교가 없음 - 2단계가 재현되는지 확인되지 않았다")
+        bad.append("특징 재추출 비교가 없음 - 2단계가 재현되는지 확인되지 않았습니다")
     for name, v in sorted(feat.items()):
         d = v.get("max_abs_diff", 0.0)
         if d > TOL_FEATURE:
@@ -87,14 +87,14 @@ def judge(report):
 
 
 def collect():
-    """두 번 돌리고 보고서를 만든다. 데이터와 저장된 특징이 있어야 한다."""
+    """두 번 돌리고 보고서를 만듭니다. 데이터와 저장된 특징이 있어야 합니다."""
     import numpy as np
 
     from common import FEAT, ROOT, SUBSET_NPZ
 
     rerun = ROOT / "results" / "rerun"
-    # 조건을 하나 바꾼다 - 출력 폴더와 함께 해시 시드도 다르게 둔다. 집합 순회 순서가
-    # 결과에 섞여 있으면 이 차이로 드러난다.
+    # 조건을 하나 바꿉니다 - 출력 폴더와 함께 해시 시드도 다르게 둡니다. 집합 순회 순서가
+    # 결과에 섞여 있으면 이 차이로 드러납니다.
     env = dict(os.environ, PFM_OUT=str(rerun), PYTHONHASHSEED="12345")
     for s in ["step1_look_at_data.py", "step3_linear_probe.py", "step4_label_efficiency.py", "step5_embedding_map.py", "step6_toy_mil.py"]:
         print("rerun:", s, flush=True)
@@ -132,15 +132,15 @@ def collect():
 
 
 def selftest():
-    """판정 함수에 일부러 어긋난 보고서를 넣어 미달이 뜨는지 본다.
+    """판정 함수에 일부러 어긋난 보고서를 넣어 미달이 뜨는지 봅니다.
 
     왜 필요한지
-        2026-12-07 까지 이 검사는 차이를 계산해 적기만 하고 판정을 하지 않았다. 재실행이
-        어긋나도 종료 코드 0 으로 끝났고, 숫자를 사람이 읽어야 알 수 있었다. 판정을 넣은
-        김에 그 판정이 실제로 잡는지도 시험으로 남긴다.
+        2026-12-07 까지 이 검사는 차이를 계산해 적기만 하고 판정을 하지 않았습니다. 재실행이
+        어긋나도 종료 코드 0 으로 끝났고, 숫자를 사람이 읽어야 알 수 있었습니다. 판정을 넣은
+        김에 그 판정이 실제로 잡는지도 시험으로 남깁니다.
 
-    데이터가 없어도 돌아간다 - 보고서를 손으로 만들어 judge() 에만 넣는다. 그래서 CI 에서
-    돌릴 수 있다. 실제 데이터로 돌린 결과는 results/repro_check.json 에 남는다.
+    데이터가 없어도 돌아갑니다 - 보고서를 손으로 만들어 judge() 에만 넣습니다. 그래서 CI 에서
+    돌릴 수 있습니다. 실제 데이터로 돌린 결과는 results/repro_check.json 에 남습니다.
     """
     def clean():
         return {

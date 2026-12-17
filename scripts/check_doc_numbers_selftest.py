@@ -1,12 +1,12 @@
-"""문서 수치 대조의 역방향 시험: 일부러 틀리게 바꾸고 대조가 실패하는지 본다.
+"""문서 수치 대조의 역방향 시험: 일부러 틀리게 바꾸고 대조가 실패하는지 봅니다.
 
 하는 일: 저장소를 임시 폴더로 복사해 한 군데씩 바꾸고 `check_doc_numbers.py`를 돌려
-        **실패해야 할 때 실패하는지** 확인한다.
-필요한 이유: 통과만 확인하면 대조가 아무것도 보고 있지 않아도 모른다. 정규식이 느슨해 엉뚱한
-        자리를 집는 경우를 이 시험이 잡는다. 실제로 처음 쓴 정규식 다섯 개가 "클래스당 1장"과
-        "클래스당 500장"을 같은 자리로 읽었고, 그것을 이 방식으로 찾았다.
-규칙: 잡혀야 하는 사례가 잡히지 않으면 종료 코드 1로 끝난다. 잡히지 않는 것이 맞는 사례는
-      근거를 적어 둔다(결과 파일에 출처가 없는 자리).
+        **실패해야 할 때 실패하는지** 확인합니다.
+필요한 이유: 통과만 확인하면 대조가 아무것도 보고 있지 않아도 모릅니다. 정규식이 느슨해 엉뚱한
+        자리를 집는 경우를 이 시험이 잡습니다. 실제로 처음 쓴 정규식 다섯 개가 "클래스당 1장"과
+        "클래스당 500장"을 같은 자리로 읽었고, 그것을 이 방식으로 찾았습니다.
+규칙: 잡혀야 하는 사례가 잡히지 않으면 종료 코드 1로 끝납니다. 잡히지 않는 것이 맞는 사례는
+      근거를 적어 둡니다(결과 파일에 출처가 없는 자리).
 
     python scripts/check_doc_numbers.py --selftest
 """
@@ -19,19 +19,19 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-# DATA_SHA256.txt 는 validate_selftest.py 가 읽는다. 빠뜨리면 그 자기시험이 복사본에서
-# 실패해 모든 사례가 "잡힘" 으로 보이고, 잡히지 않아야 하는 사례까지 잡힌 것처럼 나온다.
+# DATA_SHA256.txt 는 validate_selftest.py 가 읽습니다. 빠뜨리면 그 자기시험이 복사본에서
+# 실패해 모든 사례가 "잡힘" 으로 보이고, 잡히지 않아야 하는 사례까지 잡힌 것처럼 나옵니다.
 COPY = ["README.md", "SUMMARY.md", "SPEC.md", "DATA_SHA256.txt", "scripts", "results"]
 
 
 def sub(rel, old, new):
-    """파일에서 문자열 하나를 바꾼다. 그 문자열이 정확히 한 번 나와야 한다."""
+    """파일에서 문자열 하나를 바꿉니다. 그 문자열이 정확히 한 번 나와야 합니다."""
     def apply(d):
         f = d / rel
         text = f.read_text(encoding="utf-8")
         n = text.count(old)
         if n != 1:
-            raise AssertionError(f"{rel} 에서 '{old[:30]}' 이 {n}번 나온다(1번이어야 바꿀 수 있다)")
+            raise AssertionError(f"{rel} 에서 '{old[:30]}' 이 {n}번 나옵니다(1번이어야 바꿀 수 있습니다)")
         f.write_text(text.replace(old, new), encoding="utf-8", newline="\n")
     return apply
 
@@ -110,9 +110,9 @@ CASES = [
      sub("README.md", "224px(12.6 GB)", "224px 는 12.6기가"), True),
     ("C29", "대조 불가로 선언한 값 자체(다른 해상도 용량)",
      sub("README.md", "224px(12.6 GB)", "224px(20.0 GB)"), False),
-    # 내려받지 않은 해상도의 용량이라 결과 파일에 없다고 선언한 자리다.
+    # 내려받지 않은 해상도의 용량이라 결과 파일에 없다고 선언한 자리입니다.
     ("C30", "다운로드 속도", sub("README.md", "약 0.5 MB/s", "약 5.0 MB/s"), False),
-    # 망 상태에 따라 달라 결과 파일에 적히지 않는다.
+    # 망 상태에 따라 달라 결과 파일에 적히지 않습니다.
 ]
 
 
@@ -132,8 +132,8 @@ def main():
             except AssertionError as e:
                 results.append((cid, f"{what} — 바꾸지 못함: {e}", False, should))
                 continue
-            # C27 은 검증 자기시험의 출력을 겨누므로 그 사례만 실제로 돌린다. 나머지는 빠른
-            # 모드로 그 세 자리를 건너뛴다 — 돌리면 사례마다 20초가 더 든다.
+            # C27 은 검증 자기시험의 출력을 겨누므로 그 사례만 실제로 돌립니다. 나머지는 빠른
+            # 모드로 그 세 자리를 건너뜁니다. 돌리면 사례마다 20초가 더 듭니다.
             env = dict(os.environ)
             if cid != "C27":
                 env["PFM_DOC_FAST"] = "1"
@@ -155,7 +155,7 @@ def main():
     caught_n = sum(1 for r in results if r[2])
     print(f"\n{len(CASES)}개 중 {caught_n}개를 대조가 잡아냈다(잡혀야 하는 것 {expected}개). 기대와 다른 사례 {wrong}개.")
     if wrong:
-        print("기대와 다른 사례가 있다. 대조가 보고 있어야 할 것을 놓치고 있다. (종료 코드 1)")
+        print("기대와 다른 사례가 있습니다. 대조가 보고 있어야 할 것을 놓치고 있습니다. (종료 코드 1)")
         return 1
     return 0
 

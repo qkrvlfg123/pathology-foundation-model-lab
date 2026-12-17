@@ -68,6 +68,7 @@ def set_seed(seed=SEED):
         pass
 
 
-plt.rcParams["font.family"] = ["Malgun Gothic", "DejaVu Sans"]
+plt.rcParams["font.family"] = ["Malgun Gothic", "AppleGothic", "NanumGothic",
+                               "Noto Sans CJK KR", "DejaVu Sans"]
 plt.rcParams["axes.unicode_minus"] = False
 plt.rcParams["figure.dpi"] = 110
