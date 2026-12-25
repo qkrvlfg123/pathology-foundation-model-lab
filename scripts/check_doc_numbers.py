@@ -204,9 +204,9 @@ def derived_checks():
     """문서가 적은 '얼마나 차이 난다' 식의 주장을 산출물로 다시 계산해 봅니다."""
     out = []
 
-    # "같은 출처로 평가하면 5~6%p 부풀려진다" — 내부와 외부의 차이를 실제로 셉니다
+    # "같은 출처로 평가하면 5~6%p 부풀려집니다" - 내부와 외부의 차이를 실제로 셉니다
     try:
-        lo, hi = extract(only(RD, r"(\d+)\\~(\d+)%p 부풀려진다")).split("|")
+        lo, hi = extract(only(RD, r"(\d+)\\~(\d+)%p 부풀려")).split("|")
         gap = (probe(FM, "internal_val") - probe(FM)) * 100
         out.append(("내부·외부 간격이 적은 범위 안",
                     f"{gap:.1f}%p (문서 {lo}~{hi}%p)", float(lo) <= gap <= float(hi) + 1))
@@ -216,7 +216,7 @@ def derived_checks():
     # "원 해상도보다 약 3.5배 흐리다" — 224/64 로 나오는 값인지 셉니다
     try:
         written = float(extract(only(RD, r"약 (\d+\.\d+)배 흐린")))
-        native = float(extract(only(RD, r"(\d+)×\d+ 다")))
+        native = float(extract(only(RD, r"(\d+)×\d+")))
         used = float(extract(only(RD, r"MedMNIST (\d+)px 판")))
         out.append(("흐려진 배수가 해상도 비와 맞음",
                     f"{native}/{used} = {native / used:.2f} (문서 {written})",
