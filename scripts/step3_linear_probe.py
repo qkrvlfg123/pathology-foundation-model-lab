@@ -17,6 +17,14 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from common import ABBR, FEAT, FIG, MODEL_KO, MODELS, RES, SEED, SUBSET_NPZ, plt, set_seed
+import sys
+
+# Windows 기본 코드페이지(cp949)에서 ― 같은 문자가 깨지지 않게 합니다.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except AttributeError:
+    pass
 
 
 def load_feats(name):

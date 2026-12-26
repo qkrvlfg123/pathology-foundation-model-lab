@@ -18,6 +18,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+# Windows 기본 코드페이지(cp949)에서 ― 같은 문자가 깨지지 않게 합니다.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except AttributeError:
+    pass
+
 ROOT = Path(__file__).resolve().parents[1]
 # DATA_SHA256.txt 는 validate_selftest.py 가 읽습니다. 빠뜨리면 그 자기시험이 복사본에서
 # 실패해 모든 사례가 "잡힘" 으로 보이고, 잡히지 않아야 하는 사례까지 잡힌 것처럼 나옵니다.

@@ -14,6 +14,14 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import normalize
 
 from common import ABBR, FEAT, FIG, MODEL_KO, MODELS, RES, SUBSET_NPZ, plt, set_seed
+import sys
+
+# Windows 기본 코드페이지(cp949)에서 ― 같은 문자가 깨지지 않게 합니다.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except AttributeError:
+    pass
 
 PALETTE = ["#e6b800", "#bdbdbd", "#8c564b", "#1f77b4", "#9edae5", "#d62728", "#2ca02c", "#ff7f0e", "#9467bd"]
 

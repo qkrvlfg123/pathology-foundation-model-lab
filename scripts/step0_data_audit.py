@@ -14,6 +14,14 @@ import json
 import numpy as np
 
 from common import ABBR, FIG, RAW_NPZ, RES, ZENODO_MD5, plt
+import sys
+
+# Windows 기본 코드페이지(cp949)에서 ― 같은 문자가 깨지지 않게 합니다.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except AttributeError:
+    pass
 
 # Ruifrok & Johnston(2001) H&E-DAB 색 벡터 (skimage rgb_from_hed와 같은 값)
 RGB_FROM_HED = np.array([[0.65, 0.70, 0.29], [0.07, 0.99, 0.11], [0.27, 0.57, 0.78]])
